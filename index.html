@@ -348,6 +348,7 @@ const TX = {
   sr_all:['Shiko të gjitha {n} rezultatet','Vedi tutti i {n} risultati','See all {n} results'], sr_none:['Asnjë rezultat','Nessun risultato','No results'],
   blog_t:['Blog','Blog','Blog'], blog_sub:['Udhëzues masash, trende dhe këshilla stili nga Modus Vestendi.','Guide alle taglie, tendenze e consigli di stile (in albanese).','Size guides, trends and style tips (in Albanian).'],
   blog_none:['Artikulli nuk u gjet.','Articolo non trovato.','Article not found.'], blog_shop:['Produktet e artikullit','I prodotti dell\'articolo','Shop this article'], blog_share:['Shpërndajeni','Condividi','Share'],
+  of_t:['Propozime për ju','Proposte per te','Picks for you'], of_none:['Ky link nuk është më aktiv.','Questo link non è più attivo.','This link is no longer active.'], of_ask:['Porosit në DM','Ordina in DM','Order via DM'], of_view:['Shiko produktin','Vedi il prodotto','View product'], of_sizes:['Masat','Taglie','Sizes'],
   blog_copy:['Kopjo linkun','Copia link','Copy link'], blog_ask:['Keni pyetje për masën? Na shkruani:','Dubbi sulla taglia? Scrivici:','Questions about size? Message us:'], blog_more:['Lexoni edhe','Leggi anche','Read also'],
   news:['Të reja','Novità','New in'], sale:['Ulje','Saldi','Sale'], brands:['Markat','Brand','Brands'], see_all:['Shiko të gjitha','Vedi tutto','See all'],
   new_in:['Të sapoardhura','Ultimi arrivi','Just in'], products:['produkte','prodotti','items'], product1:['produkt','prodotto','item'],
@@ -581,6 +582,7 @@ function route(){
   else if (h === '#/reset') renderReset(1);
   else if (h.startsWith('#/verify')) renderVerify();
   else if (h === '#/brands') renderBrands();
+  else if (h.startsWith('#/oferta/')) renderOffer(h.slice(9).split('?')[0].replace(/\/$/, ''));
   else if (h.startsWith('#/blog/')) renderPost(decodeURIComponent(h.slice(7).split('?')[0].replace(/\/$/, '')));
   else if (h.startsWith('#/blog')) renderBlog();
   else renderHome();
@@ -864,6 +866,23 @@ function blogBody(b){
     : x.t === 'quote' ? `<blockquote>«${md(x.text || '')}»${x.cite ? `<cite>— ${esc(x.cite)}</cite>` : ''}</blockquote>` : x.t === 'list' ? `<ul>${(x.items || []).map(i => `<li>${md(i)}</li>`).join('')}</ul>`
     : x.t === 'table' && (x.rows || []).length ? `<div class="tw"><table>${x.rows.map((r, i) => `<tr>${r.map(c => i ? `<td>${esc(c)}</td>` : `<th>${esc(c)}</th>`).join('')}</tr>`).join('')}</table></div>`
     : x.t === 'products' ? (() => { const ps = (x.ids || []).map(id => P.find(p => p.id === Number(id))).filter(Boolean); return ps.length ? `<h3>🛍 ${esc(x.title || 'Bli trendin')}</h3><div class="grid" style="padding-bottom:0">${availFirst(ps).map(card).join('')}</div>` : ''; })() : '').join('');
+}
+// ---- proposal page (#/oferta/<token>): items chosen by staff for one customer, also pieces only shown in stories or not in stock ----
+async function renderOffer(tok){
+  chrome(); document.title = `${t('of_t')} · Modus Vestendi`;
+  $('#view').innerHTML = `<div class="empty">…</div>`;
+  const {data} = await sb.rpc('shop_proposal', {p_token: tok});
+  if (!data){ $('#view').innerHTML = `<div class="empty">${t('of_none')} <a href="#/">Modus Vestendi →</a></div>`; return; }
+  const items = data.items || [];
+  const ask = it => encodeURIComponent(`Përshëndetje! Jam e interesuar për: ${[it.brand, it.title].filter(Boolean).join(' ')}${it.price ? ' (' + eur(it.price) + ')' : ''}`);
+  $('#view').innerHTML = `<h1 class="sec" style="font:400 30px Jost,sans-serif;margin:22px 0 6px">${t('of_t')}${data.name ? ', ' + esc(data.name) : ''}</h1>
+    ${data.intro ? `<p style="white-space:pre-line;color:var(--muted);max-width:640px;margin:0 0 18px">${esc(data.intro)}</p>` : ''}
+    <div class="grid">${items.map(it => { const inShop = it.kind === 'model' && it.in_shop && P.some(p => p.id === Number(it.model_id));
+      return `<div class="pc"><${inShop ? `a href="#/p/${it.model_id}"` : 'div'} style="display:block;color:inherit;text-decoration:none">${it.img ? `<img src="${esc(it.img)}" alt="" loading="lazy" style="width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:6px;background:var(--soft,#f4efe9);display:block">` : ''}
+        <div style="font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:8px">${esc(it.brand || '')}</div><div>${esc(it.title || '')}</div>
+        ${it.price ? `<div style="font-weight:600">${eur(it.price)}</div>` : ''}${it.sizes ? `<div style="font-size:13px;color:var(--muted)">${t('of_sizes')}: ${esc(it.sizes)}</div>` : it.note ? `<div style="font-size:13px;color:var(--muted)">${esc(it.note)}</div>` : ''}</${inShop ? 'a' : 'div'}>
+        <div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap">${inShop ? `<a class="chip" href="#/p/${it.model_id}">${t('of_view')} →</a>` : ''}<a class="chip" href="https://ig.me/m/${IG_USER}" target="_blank" rel="noopener">Instagram</a><a class="chip" href="https://wa.me/${WA_NUMBER}?text=${ask(it)}" target="_blank" rel="noopener">WhatsApp</a></div></div>`; }).join('')}</div>
+    <p style="color:var(--muted);font-size:14px;margin:0 0 30px">💬 ${t('blog_ask')} <a href="https://ig.me/m/${IG_USER}" target="_blank" rel="noopener">Instagram</a> · <a href="https://wa.me/${WA_NUMBER}" target="_blank" rel="noopener">WhatsApp</a></p>`;
 }
 function renderPost(slug){
   chrome();
