@@ -432,6 +432,16 @@ const TX = {
   nl_btn:['Dua 10% zbritje','Voglio il 10% di sconto','Get my 10% off'], nl_ok:['Kodi juaj i zbritjes','Il tuo codice sconto','Your discount code'], nl_ok2:['Ruajeni: aplikohet automatikisht në shportë në këtë pajisje.','Conservalo: si applica da solo nel carrello su questo dispositivo.','Keep it: it is applied automatically in your bag on this device.'], nl_used:['Ky kod është përdorur tashmë.','Questo codice è già stato usato.','This code has already been used.'],
   e_bad_email:['Email jo e saktë.','Email non valida.','Invalid email.'], e_bad_instagram:['Emri i Instagram jo i saktë.','Nome Instagram non valido.','Invalid Instagram name.'], e_nl_missing:['Shkruani emrin dhe telefonin.','Inserisci nome e telefono.','Enter your name and phone.'], e_consent:['Duhet të pranoni për të marrë kodin.','Devi accettare per ricevere il codice.','Please agree to get the code.'],
   code:['Kodi i zbritjes','Codice sconto','Discount code'], apply:['Apliko','Applica','Apply'], disc:['Zbritje','Sconto','Discount'], code_ok:['Kodi u aplikua: -{n}%','Codice applicato: -{n}%','Code applied: -{n}%'],
+  fd_t:['Programi Fidelity','Programma Fidelity','Fidelity programme'], fd_pts:['pikë','punti','points'], fd_bal:['Pikët e mia','I miei punti','My points'],
+  fd_next:['Ju mungojnë {n} pikë për kuponin','Ti mancano {n} punti per il buono','{n} points to your voucher'], fd_get:['Merr kuponin','Ottieni il buono','Get the voucher'], fd_voucher:['Kupon','Buono','Voucher'],
+  fd_codes:['Kuponët e mi','I miei buoni','My vouchers'], fd_until:['vlen deri më','valido fino al','valid until'], fd_used:['përdorur','usato','used'], fd_copy:['Kopjo','Copia','Copy'],
+  fd_hist:['Lëvizjet e pikëve','Movimenti punti','Points history'], fd_rules:['Rregullore e Programit Fidelity','Regolamento del Programma Fidelity','Fidelity Programme Rules'],
+  fd_how:['1 pikë për çdo 1€ blerje, edhe për porositë në Instagram dhe WhatsApp. 1000 pikë = kupon 50€, 2000 pikë = kupon 100€.','1 punto per ogni 1€ di acquisti, anche per gli ordini su Instagram e WhatsApp. 1000 punti = buono 50€, 2000 punti = buono 100€.','1 point per €1 spent, also on Instagram and WhatsApp orders. 1000 points = €50 voucher, 2000 points = €100 voucher.'],
+  fd_q:['Ta shndërroj në kupon? Pikët zbriten menjëherë.','Convertire in buono? I punti vengono scalati subito.','Turn into a voucher? Points are deducted now.'], fd_ok:['Kuponi juaj','Il tuo buono','Your voucher'],
+  fd_k_ordine:['Porosi','Ordine','Order'], fd_k_storno:['Kthim / anulim','Reso / annullo','Return / cancellation'], fd_k_bonus:['Bonus','Bonus','Bonus'], fd_k_manuale:['Korrigjim','Correzione','Correction'], fd_k_riscatto:['Kupon','Buono','Voucher'], fd_k_rimborso:['Rikthim','Riaccredito','Refund'], fd_k_scadenza:['Skaduan','Scaduti','Expired'],
+  fd_pts_order:['+{n} pikë','+{n} punti','+{n} points'], fd_pending:['pikët shtohen kur dorëzohet','punti alla consegna','points on delivery'],
+  e_code_login:['Ky është kupon Fidelity: hyni në llogarinë tuaj për ta përdorur.','È un buono Fidelity: accedi al tuo account per usarlo.','This is a Fidelity voucher: log in to use it.'],
+  e_code_not_yours:['Ky kupon nuk i përket llogarisë suaj ose ka skaduar.','Questo buono non appartiene al tuo account o è scaduto.','This voucher is not yours or has expired.'], e_code_expired:['Kuponi ka skaduar.','Il buono è scaduto.','The voucher has expired.'],
   e_bad_code:['Kodi nuk ekziston.','Codice non valido.','Invalid code.'], e_code_used:['Kodi është përdorur tashmë.','Codice già usato.','Code already used.'], e_code_first_only:['Kodi vlen vetëm për blerjen e parë.','Il codice vale solo per il primo acquisto.','The code is valid only for your first purchase.'],
   f_help:['Ndihmë','Aiuto','Help'], f_how:['Si të porosisni: zgjidhni masën, shtoni në shportë, plotësoni adresën. Ju telefonojmë për konfirmim.','Come ordinare: scegli la taglia, aggiungi al carrello, inserisci l\'indirizzo. Ti chiamiamo per conferma.','How to order: pick your size, add to bag, enter your address. We call you to confirm.'],
   f_contact:['Kontakt','Contatti','Contact'], f_pay:['Pagesa','Pagamento','Payment'], f_about:['Rreth nesh','Chi siamo','About'],
@@ -528,7 +538,7 @@ function chrome(){
   $('#foot').innerHTML = `<div><h4>${t('f_about')}</h4><p>${t('f_about_t')}</p></div>
     <div><h4>${t('f_help')}</h4><p>${t('f_how')}</p></div>
     <div><h4>${t('f_contact')}</h4><p><a href="https://wa.me/${WA_NUMBER}" target="_blank" rel="noopener">WhatsApp +${WA_NUMBER.replace(/^(\d{2})(\d{3})(\d{3})(\d+)/, '$1 $2 $3 $4')}</a></p><p><a href="https://www.instagram.com/${IG_USER}/" target="_blank" rel="noopener">Instagram @${IG_USER}</a></p><p><a href="mailto:${EMAIL}">${EMAIL}</a></p></div>
-    <div><h4>${t('f_pay')}</h4><span class="pay">💶 ${t('d1')}</span><p style="margin-top:12px"><a href="javascript:openSignup()">🎁 ${t('nl_t')}</a></p></div>`;
+    <div><h4>${t('f_pay')}</h4><span class="pay">💶 ${t('d1')}</span><p style="margin-top:12px"><a href="javascript:openSignup()">🎁 ${t('nl_t')}</a></p><p><a href="#/fidelity">⭐ ${t('fd_rules')}</a></p></div>`;
   badges();
 }
 function accIcon(){ const a = $('#accicon'); if (!a) return;
@@ -582,6 +592,7 @@ function route(){
   else if (h === '#/reset') renderReset(1);
   else if (h.startsWith('#/verify')) renderVerify();
   else if (h === '#/brands') renderBrands();
+  else if (h === '#/fidelity') renderFidelityRules();
   else if (h.startsWith('#/oferta/')) renderOffer(h.slice(9).split('?')[0].replace(/\/$/, ''));
   else if (h.startsWith('#/blog/')) renderPost(decodeURIComponent(h.slice(7).split('?')[0].replace(/\/$/, '')));
   else if (h.startsWith('#/blog')) renderBlog();
@@ -622,6 +633,48 @@ async function loadMe(){
   if (ME.code){ store.set('mvshop_nl', ME.code); if (!ME.code.used && !CODE){ CODE = ME.code.code; store.set('mvshop_code', CODE); } }
   try { const {data: w} = await sb.rpc('shop_wish_merge', {p_token: TOK, p_ids: WISH}); if (w){ ME.wish_alerts = w.alerts; WISH = [...new Set([...WISH, ...(w.ids || [])])]; store.set('mvshop_wish', WISH); } } catch (e) {}
 }
+// ---------- Fidelity programme: points, vouchers and rules ----------
+function fidelityBox(){
+  const F = ME?.loyalty; if (!F) return '';
+  const rw = F.rewards || [], bal = F.balance || 0, next = rw.find(r => r.points > bal), top = rw[rw.length - 1];
+  const goal = next || top || {points: 1000, amount: 50}, pct = Math.min(100, Math.round(bal / goal.points * 100));
+  const fmtD = d => new Date(d).toLocaleDateString(L === 'sq' ? 'sq-AL' : L === 'it' ? 'it-IT' : 'en-GB');
+  return `<section style="margin-top:22px;border:1px solid var(--line);border-radius:14px;padding:18px;background:var(--soft)">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap"><h3 style="margin:0">⭐ ${t('fd_t')}</h3><a href="#/fidelity" style="font-size:13px;text-decoration:underline">${t('fd_rules')}</a></div>
+    <div style="font:600 34px Jost,sans-serif;margin:10px 0 2px">${bal} <span style="font-size:16px;font-weight:400;color:var(--muted)">${t('fd_pts')}</span></div>
+    <div style="height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin:8px 0 6px"><div style="height:100%;width:${pct}%;background:var(--ink,#2b1d17);border-radius:99px"></div></div>
+    <div style="font-size:13px;color:var(--muted)">${next ? `${t('fd_next', next.points - bal)} ${eur(next.amount)}` : ''}</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">${rw.map(r => `<button ${bal >= r.points ? 'class="primary"' : 'disabled style="opacity:.5"'} onclick="fdRedeem(${r.points}, ${r.amount})">${t('fd_get')} ${eur(r.amount)} · ${r.points} ${t('fd_pts')}</button>`).join('')}</div>
+    ${(F.codes || []).length ? `<h4 style="margin:16px 0 6px">${t('fd_codes')}</h4>${F.codes.map(c => `<div style="display:flex;justify-content:space-between;gap:8px;align-items:center;padding:8px 0;border-top:1px solid var(--line)"><div><b style="letter-spacing:.08em">${esc(c.code)}</b> · ${eur(c.amount)}<div style="font-size:12px;color:var(--muted)">${c.used ? t('fd_used') : `${t('fd_until')} ${fmtD(c.expires_at)}`}</div></div>${c.used ? '' : `<button onclick="navigator.clipboard.writeText('${esc(c.code)}').then(() => toast('✓'))">${t('fd_copy')}</button>`}</div>`).join('')}` : ''}
+    ${(F.history || []).length ? `<details style="margin-top:12px"><summary style="cursor:pointer;font-size:14px">${t('fd_hist')}</summary>${F.history.map(h => `<div style="display:flex;justify-content:space-between;gap:8px;font-size:13px;padding:6px 0;border-top:1px solid var(--line)"><span>${t('fd_k_' + h.kind)}${h.note ? ' · ' + esc(h.note) : ''}<br><span style="color:var(--muted)">${fmtD(h.at)}</span></span><b style="color:${h.points > 0 ? 'var(--good)' : 'var(--sale)'}">${h.points > 0 ? '+' : ''}${h.points}</b></div>`).join('')}</details>` : ''}
+    <p style="font-size:12.5px;color:var(--muted);margin:12px 0 0">${t('fd_how')}</p></section>`;
+}
+async function fdRedeem(points, amount){
+  if (!confirm(`${t('fd_q')}\n${points} ${t('fd_pts')} → ${eur(amount)}`)) return;
+  const {data, error} = await sb.rpc('shop_loyalty_redeem', {p_token: TOK, p_points: points});
+  if (error){ toast(t('e_generic')); return; }
+  CODE = data.code; CODEOK = null; store.set('mvshop_code', CODE);
+  await loadMe(); renderAccount(); toast(`🎁 ${t('fd_ok')}: ${data.code}`);
+}
+function renderFidelityRules(){
+  chrome(); document.title = `${t('fd_rules')} · Modus Vestendi`;
+  const R = {
+    sq: [['Kush merr pjesë', 'Çdo klient i Modus Vestendi. Pikët dhe kuponët i shihni në llogarinë tuaj në faqe: krijoni llogarinë me të njëjtin numër telefoni që përdorni për porositë, që të lidhen edhe porositë e bëra në Instagram ose WhatsApp.'],
+      ['Si fitohen pikët', '1 pikë për çdo 1€ të paguar për produktet, pas zbritjeve dhe pa koston e transportit. Vlen për porositë në faqe, në Instagram dhe në WhatsApp. Pikët shtohen kur porosia dorëzohet dhe paguhet. Janë llogaritur edhe porositë e dorëzuara para nisjes së programit.'],
+      ['Kthimet dhe anulimet', 'Për produktet e kthyera ose porositë e anuluara, pikët përkatëse hiqen.'],
+      ['Shpërblimet', '1000 pikë = kupon 50€. 2000 pikë = kupon 100€. Kuponin e merrni vetë në llogarinë tuaj me butonin «Merr kuponin»; pikët zbriten në atë moment.'],
+      ['Përdorimi i kuponit', 'Kuponi është personal, përdoret një herë dhe vlen 90 ditë. Mund ta përdorni në faqe (duke qenë të kyçur në llogari) ose në porositë në Instagram dhe WhatsApp, duke na treguar kodin. Vlen një kod për porosi: kuponi Fidelity nuk kombinohet me kodin e mirëseardhjes 10%. Nëse porosia vlen më pak se kuponi, diferenca nuk kthehet. Kuponi nuk këmbehet me para.'],
+      ['Skadenca e pikëve', 'Pikët skadojnë nëse nuk bëni asnjë blerje për 12 muaj radhazi. Ju njoftojmë me email para skadimit.'],
+      ['Ndryshimet e programit', 'Modus Vestendi mund ta ndryshojë ose ta përfundojë programin, duke e njoftuar në këtë faqe. Pikët e fituara deri atëherë mund të përdoren edhe të paktën 30 ditë pas njoftimit.'],
+      ['Abuzimi', 'Në rast përdorimi të gabuar ose mashtrimi, pikët dhe kuponët mund të anulohen.']],
+    it: [['Chi partecipa', 'Tutti i clienti di Modus Vestendi. Punti e buoni sono visibili nel proprio account sul sito, creato con lo stesso numero di telefono usato per gli ordini.'], ['Come si guadagnano', '1 punto per ogni 1€ pagato sui prodotti, al netto degli sconti e senza spedizione, per gli ordini su sito, Instagram e WhatsApp, accreditati alla consegna. Sono inclusi gli ordini consegnati prima dell\'avvio.'], ['Resi e annullamenti', 'I punti dei prodotti resi o degli ordini annullati vengono tolti.'], ['Premi', '1000 punti = buono 50€, 2000 punti = buono 100€, da riscattare nel proprio account.'], ['Uso del buono', 'Personale, monouso, valido 90 giorni, sul sito (da loggati) o negli ordini in DM. Un codice per ordine: non cumulabile con il 10% di benvenuto. Nessun resto, non convertibile in denaro.'], ['Scadenza', 'I punti scadono dopo 12 mesi senza acquisti, con avviso via email.'], ['Modifiche', 'Il programma può essere modificato o chiuso con avviso su questa pagina; i punti restano utilizzabili per almeno 30 giorni.'], ['Abusi', 'In caso di abuso punti e buoni possono essere annullati.']],
+    en: [['Who can join', 'Every Modus Vestendi customer. Points and vouchers are shown in your website account, created with the phone number you use to order.'], ['Earning points', '1 point per €1 paid for products, after discounts and excluding shipping, on website, Instagram and WhatsApp orders, credited on delivery. Orders delivered before the launch are included.'], ['Returns and cancellations', 'Points for returned items or cancelled orders are removed.'], ['Rewards', '1000 points = €50 voucher, 2000 points = €100 voucher, redeemed in your account.'], ['Using a voucher', 'Personal, single use, valid 90 days, on the website (logged in) or in DM orders. One code per order: not combinable with the 10% welcome code. No change given, not exchangeable for cash.'], ['Expiry', 'Points expire after 12 months without purchases; we remind you by email first.'], ['Changes', 'The programme may be changed or ended with notice on this page; points stay usable for at least 30 days.'], ['Misuse', 'Points and vouchers may be cancelled in case of misuse.']]
+  }[L] || [];
+  $('#view').innerHTML = `<div class="crumbs"><a href="#/">${t('home')}</a> / ${t('fd_rules')}</div>
+    <article style="max-width:720px;margin:6px 0 60px"><h1 style="font:400 30px Jost,sans-serif;margin:10px 0 8px">⭐ ${t('fd_rules')}</h1><p style="color:var(--muted)">${t('fd_how')}</p>
+    ${R.map(([h, p], i) => `<h3 style="margin:22px 0 6px">${i + 1}. ${esc(h)}</h3><p style="margin:0;line-height:1.65">${esc(p)}</p>`).join('')}
+    <p style="margin-top:28px"><a class="chip" href="#/account">${ME ? t('fd_bal') : t('login')} →</a></p></article>`;
+}
 function renderAccount(){
   chrome();
   if (!ME){
@@ -631,15 +684,16 @@ function renderAccount(){
         <form onsubmit="doLogin(event)"><label>${t('login_id')}</label><input name="phone" type="text" autocomplete="username" required><label>${t('pw1')}</label><input name="pw" type="password" autocomplete="current-password" required>
         <div class="err" id="lerr"></div><button class="primary" style="width:100%;padding:14px;margin-top:14px">${t('login')}</button></form>
         <p style="font-size:13px;margin-top:14px"><a href="#/reset" style="text-decoration:underline">${t('fg_btn')}</a></p></div>
-      <div><section class="nl" style="margin:0;grid-template-columns:1fr"><div><h2>${t('register')}</h2><p>${t('no_acc')} ${t('acc_why')} ${t('nl_p')}</p></div><div class="nlf">${nlForm()}</div></section></div></div>`;
+      <div><section class="nl" style="margin:0;grid-template-columns:1fr"><div><h2>${t('register')}</h2><p>${t('no_acc')} ${t('acc_why')} ${t('nl_p')}</p><p style="font-size:13px">⭐ ${t('fd_how')} <a href="#/fidelity" style="text-decoration:underline">${t('fd_rules')}</a></p></div><div class="nlf">${nlForm()}</div></section></div></div>`;
     return;
   }
   const c = ME.code;
   $('#view').innerHTML = `<div class="crumbs"><a href="#/">${t('home')}</a> / ${t('acc')}</div>
   <div class="page"><div><h1>${t('hello')}, ${esc(ME.name.split(' ')[0])}</h1><p style="color:var(--muted);margin-top:0">${t('logged_as')} ${esc(ME.email || ME.phone || '')} · <button class="link" onclick="doLogout()">${t('logout')}</button></p>
+    ${fidelityBox()}
     <h3 style="margin-top:26px">${t('my_orders')}</h3>
     ${ME.orders.length ? ME.orders.map(o => `<div class="line" style="display:block"><div style="display:flex;justify-content:space-between;gap:10px"><b>${esc(o.no)}</b><span class="chip ${o.status === 'consegnato' ? 'on' : ''}">${t('st_' + o.status) || esc(o.status)}</span></div>
-      <div style="color:var(--muted);font-size:13px">${esc(o.date)} · ${eur(o.total)}</div><div style="font-size:13px;margin-top:4px">${(o.items || []).map(esc).join('<br>')}</div></div>`).join('') : `<p style="color:var(--muted)">${t('no_orders')}</p>`}
+      <div style="color:var(--muted);font-size:13px">${esc(o.date)} · ${eur(o.total)} · ${o.points > 0 ? `<span style="color:var(--good);font-weight:600">${t('fd_pts_order', o.points)}</span>` : ['annullato','reso'].includes(o.status) ? '' : t('fd_pending')}</div><div style="font-size:13px;margin-top:4px">${(o.items || []).map(esc).join('<br>')}</div></div>`).join('') : `<p style="color:var(--muted)">${t('no_orders')}</p>`}
     <h3 style="margin-top:28px">${t('my_data')}</h3>
     <form onsubmit="saveMe(event)"><label>${t('name')}</label><input name="name" value="${esc(ME.name)}"><div class="two"><div><label>Email ${ME.verified ? `<span style="color:var(--good);font-weight:600">✓ ${t('su_verified').toLowerCase()}</span>` : ''}</label><input name="email" type="email" value="${esc(ME.email || '')}" ${ME.verified ? 'readonly style="background:var(--soft)"' : ''}></div><div><label>Instagram</label><input name="ig" value="${esc(ME.instagram || '')}"></div></div>
       <div class="two"><div><label>${t('country')}</label><select name="country">${COUNTRIES.map(([k, n]) => `<option value="${k}" ${(ME.country || 'AL') === k ? 'selected' : ''}>${esc(n[LANGS.indexOf(L)])}</option>`).join('')}</select></div><div><label>${t('city')}</label><input name="city" value="${esc(ME.city || '')}"></div></div>
@@ -1228,11 +1282,11 @@ const shipLeft = net => { const pcs = Math.max(0, FREE_PCS - cartPieces()), amt 
 const shipCountry = () => { const el = document.getElementById('f_country'); return el ? el.value : null; };
 const shipFee = c => { if (!(c in SHIP)) return null; return isFreeShip(cartTotal() - discAmt()) ? 0 : SHIP[c]; };
 const grand = () => { const f = shipFee(shipCountry()); return cartTotal() - discAmt() + (f || 0); };
-const discAmt = () => { if (!CODEOK) return 0; const mx = Math.max(0, ...cartLines().map(l => Number(l.v.price))); return Math.round(mx * CODEOK.pct) / 100; };
+const discAmt = () => { if (!CODEOK) return 0; if (CODEOK.amt) return Math.min(CODEOK.amt, cartLines().reduce((a, l) => a + Number(l.v.price) * l.q, 0)); const mx = Math.max(0, ...cartLines().map(l => Number(l.v.price))); return Math.round(mx * CODEOK.pct) / 100; };
 function summaryBox(btn, withCode){
   const tot = cartTotal(), d = discAmt();
   return `<aside class="sum" id="sumbox"><h3 style="margin:0 0 10px">${t('summary')}</h3><div class="r"><span>${t('subtotal')}</span><span>${eur(tot)}</span></div>
-    ${d ? `<div class="r" style="color:var(--sale)"><span>${t('disc')} ${CODEOK ? CODEOK.pct : ''}% · ${t('one_item')} (${esc(CODE)})</span><span>−${eur(d)}</span></div>` : ''}
+    ${d ? `<div class="r" style="color:var(--sale)"><span>${CODEOK && CODEOK.amt ? `${t('fd_voucher')} Fidelity` : `${t('disc')} ${CODEOK ? CODEOK.pct : ''}% · ${t('one_item')}`} (${esc(CODE)})</span><span>−${eur(d)}</span></div>` : ''}
     ${(() => { const c = shipCountry(), net = tot - d;
       if (c === null) return `<div class="r"><span>${t('shipping')}</span><span${isFreeShip(net) ? ' style="color:var(--good)"' : ''}>${isFreeShip(net) ? t('ship_free') : t('ship_from')}</span></div>${isFreeShip(net) ? '' : `<div style="font-size:12.5px;color:var(--muted);margin:-2px 0 6px">${shipLeft(net)} · ${t('ship_note')}</div>`}`;
       const f = shipFee(c);
@@ -1245,8 +1299,9 @@ async function applyCode(silent){
   const inp = $('#codein'); const c = (inp ? inp.value : CODE || '').trim().toUpperCase();
   if (!c){ CODE = null; CODEOK = null; store.set('mvshop_code', null); refreshSum(); return; }
   const {data} = await sb.rpc('shop_check_code', {p_code: c});
-  if (data && data.valid){ CODE = c; CODEOK = {pct: Number(data.pct)}; store.set('mvshop_code', c); }
-  else { CODEOK = null; if (!silent){ const m = $('#codemsg'); if (m){ m.style.color = 'var(--sale)'; m.textContent = data?.used ? t('e_code_used') : t('e_bad_code'); } return; } }
+  if (data && data.valid && data.fidelity && !TOK){ CODEOK = null; if (!silent){ const m = $('#codemsg'); if (m){ m.style.color = 'var(--sale)'; m.textContent = t('e_code_login'); } } return; }
+  if (data && data.valid){ CODE = c; CODEOK = data.fidelity ? {amt: Number(data.amount)} : {pct: Number(data.pct)}; store.set('mvshop_code', c); }
+  else { CODEOK = null; if (!silent){ const m = $('#codemsg'); if (m){ m.style.color = 'var(--sale)'; m.textContent = data?.used ? t('e_code_used') : data?.expired ? t('e_code_expired') : t('e_bad_code'); } return; } }
   refreshSum();
 }
 function refreshSum(){ if (location.hash === '#/cart') renderCart(); else if (location.hash === '#/checkout'){ const b = $('#sendb'); const old = $('#sumbox'); if (old){ const tmp = document.createElement('div'); tmp.innerHTML = checkoutSummary(); old.replaceWith(tmp.firstElementChild); } if (b) b.textContent = `${t('send')} · ${eur(grand())}`; } }
@@ -1294,8 +1349,8 @@ async function sendOrder(e){
   const {data, error} = await sb.rpc('shop_order_v3', {p_token: TOK, p_name: fd.name, p_phone: fd.phone, p_instagram: fd.instagram, p_country: fd.country, p_city: fd.city, p_address: fd.address, p_lines: CART.map(c => ({variant_id: c.v, qty: c.q})), p_notes: fd.notes, p_lang: L, p_code: CODEOK ? CODE : null});
   if (!error && TOK) loadMe();
   if (error){
-    const m = String(error.message || ''); const k = ['missing_contact','missing_address','not_available','too_many','bad_code','code_used','code_first_only'].find(x => m.includes(x));
-    if (['bad_code','code_used','code_first_only'].includes(k)){ CODEOK = null; CODE = null; store.set('mvshop_code', null); }
+    const m = String(error.message || ''); const k = ['missing_contact','missing_address','not_available','too_many','bad_code','code_used','code_first_only','code_login','code_not_yours','code_expired'].find(x => m.includes(x));
+    if (['bad_code','code_used','code_first_only','code_login','code_not_yours','code_expired'].includes(k)){ CODEOK = null; CODE = null; store.set('mvshop_code', null); }
     $('#err').textContent = t('e_' + (k || 'generic')); b.disabled = false;
     if (k === 'not_available'){ const id = Number(m.split(':').pop()); CART = CART.filter(c => c.v !== id); saveCart(); }
     return;
